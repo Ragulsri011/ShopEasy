@@ -1,0 +1,93 @@
+/* ShopEase intro overlay: minimal styles for the MP4 intro. */
+
+html.intro-pending,
+html.intro-pending body {
+  overflow: hidden !important;
+}
+
+/* Dark screen (not a white flash) until the intro overlay is painted. */
+html.intro-pending:not(.intro-ready),
+html.intro-pending:not(.intro-ready) body {
+  background: #000 !important;
+}
+
+/* Hide the page for the first frames so the intro covers it cleanly. */
+html.intro-pending:not(.intro-ready) body > section,
+html.intro-pending:not(.intro-ready) body > main,
+html.intro-pending:not(.intro-ready) body > header {
+  visibility: hidden;
+}
+
+.intro-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+  opacity: 1;
+  transition: opacity 0.32s ease;
+  isolation: isolate;
+}
+
+.intro-root.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100vh;
+  object-fit: contain;
+  background: #000;
+  pointer-events: none;
+}
+
+.intro-skip {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.72em 1.15em;
+  border-radius: 999px;
+  border: 1px solid rgba(2, 91, 253, 0.75);
+  background: #025BFD;
+  color: #fff;
+  font: 700 clamp(11px, 1.35vmin, 15px) / 1 'Manrope', 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0.6vmin 2vmin rgba(0, 0, 0, 0.35);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.intro-skip:hover {
+  background: #C7F000;
+  border-color: #C7F000; color: #101828;
+}
+
+.intro-skip:focus-visible {
+  outline: 2px solid #C7F000;
+  outline-offset: 3px;
+}
+
+.intro-skip span {
+  font-size: 1.3em;
+  line-height: 0;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-root {
+    transition: none;
+  }
+}
